@@ -29,7 +29,7 @@ export default {
     'b3.t': 'Live today, and more with every wave.',
     'b3.b': 'Each channel and each video on the site has its own page.',
     'n1': 'channels live today', 'n2': 'video pages', 'n3': 'categories',
-    'fork': 'Inside: the site itself, recreated in a phone, from the home page to a channel’s own page.',
+    'fork': 'The site itself in a phone, from the home page to a channel’s own page.',
   },
   ru: {
     'b1.t': 'Карта персоязычного YouTube.',
@@ -115,6 +115,6 @@ export default {
     'n1': 'канали имрӯз фаъол',
     'n2': 'саҳифаи видео',
     'n3': 'категория',
-    'fork': 'Дарун: худи сайт, дар дохили телефон аз нав сохта шудааст, аз саҳифаи аввал то саҳифаи худи канал.',
+    'fork': 'Худи сайт дар телефон, аз саҳифаи аввал то саҳифаи канал.',
   },
 };

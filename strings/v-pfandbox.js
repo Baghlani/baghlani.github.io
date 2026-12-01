@@ -16,7 +16,7 @@ export default {
     'b3.t': 'Used by organisations like UNICEF Austria and Caritas.',
     'b3.b': 'I am its technical lead. I built both mobile apps, the charity area and the route planning.',
     'n1': 'roles', 'n2': 'products, one backend', 'n3': 'steps tracked, booking to payout',
-    'fork': 'Inside: the apps themselves, from a full sack to money in the wallet.',
+    'fork': 'From a sack full of bottles and cans to money in the customer’s account.',
   },
   ru: {
     'b1.t': 'Полный мешок у двери, водитель уже в пути.',
@@ -78,6 +78,6 @@ export default {
     'n1': 'нақш',
     'n2': 'маҳсулот, як бэкэнд',
     'n3': 'қадам аз фармоиш то пардохт пайгирӣ мешавад',
-    'fork': 'Дарун: худи барномаҳо, аз халтаи пур то пул дар ҳамён.',
+    'fork': 'Аз халтае пур аз шиша ва қуттӣ то пуле, ки ба ҳисоби мизоҷ мерасад.',
   },
 };

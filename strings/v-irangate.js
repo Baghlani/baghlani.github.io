@@ -17,7 +17,7 @@ export default {
     'b3.t': 'Then it goes round again, by itself.',
     'b3.b': 'The robot returns to every app, round after round, and keeps the prices current, so the store sells thousands of products without anyone pricing them by hand. A failed reading never erases the last good price.',
     'n1': 'apps whose real price the robot read', 'n2': 'of them live on the site today', 'n3': 'days from nothing to live',
-    'fork': 'Inside: the store itself, and the six days it took to build.',
+    'fork': 'A money-making idea that became a live product in just six days.',
   },
   ru: {
     'b1.t': 'Зарубежные приложения, которые нужны иранцам, в одном магазине.',
@@ -64,6 +64,6 @@ export default {
     'n1': 'барнома, ки нархи воқеиашро робот хонд',
     'n2': 'аз онҳо имрӯз дар сайт аст',
     'n3': 'рӯз аз сифр то оғози кор',
-    'fork': 'Дарун: худи мағоза ва шаш рӯзе, ки барои сохтани он лозим шуд.',
+    'fork': 'Ғояи даромадовар, ки дар шаш рӯз ба маҳсули зинда табдил ёфт.',
   },
 };

@@ -31,7 +31,7 @@ export default {
     'xr.r.user': 'Customer',
     'xr.ok': 'All nine passed: {v} Toman off.',
     'xr.fail': 'Stopped at check {n}: {v} Toman short of the minimum order.',
-    'fork': 'Inside: the app I built for the store, with a working cart and the engine behind it.',
+    'fork': 'The store’s app, from the cart to a discount engine that runs any campaign.',
   },
   ru: {
     'b1.t': 'Настоящий магазин аксессуаров для телефонов.',
@@ -121,6 +121,6 @@ export default {
     'xr.r.user': 'Мизоҷ',
     'xr.ok': 'Ҳар нӯҳ санҷиш гузашт: {v} Туман тахфиф.',
     'xr.fail': 'Дар санҷиши {n} қатъ шуд: то ҳадди ақали фармоиш {v} Туман намерасад.',
-    'fork': 'Дарун: барномае, ки барои мағоза сохтам, бо сабади харидии кории худ ва низоми тахфифи паси он.',
+    'fork': 'Барномаи мағоза, аз сабади харид то низоми тахфифе, ки ҳар маъракаро иҷро мекунад.',
   },
 };

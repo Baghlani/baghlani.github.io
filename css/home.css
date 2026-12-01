@@ -355,3 +355,12 @@ html[lang='fa'] .ways span { line-height: 1.8; }
   .hero.is-diving .hero__head, .hero.is-diving .hero__acts, .hero.is-diving .hero__cue, .hero__phrase, .hero__play, .hero__skip { transform: none !important; }
   .hero__go svg { animation: none; }
 }
+
+
+/* Tall phones (taller than about 19:10): the Frame and the copy share the extra height, so the page does not end in
+   an empty band under the copy. */
+@media (max-width: 899px) and (max-aspect-ratio: 10/19) {
+  .frame__box { height: 50svh; }
+  .stop__copy { inset-block-start: 61svh; }
+  .stop--village::after { height: 61svh; }
+}

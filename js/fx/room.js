@@ -54,7 +54,10 @@ const flipped = ({ ar, lit, monitor: m }) => {
 const pictureFor = (rtl) => { const flip = FLIP_RTL && rtl; return { flip, ...(MIRRORED !== flip ? flipped(SRC) : SRC) }; };
 
 const FILES = { loop: ['room-loop.webm', 'room-loop.mp4'], poster: 'room-poster.webp', still: ['room-still-1000.webp', 'room-still-1920.webp'] };
-const FILM = 'reel-720.mp4', FILM_POSTER = 'reel-poster.webp', GLASS = 'reel-loop.mp4', GLASS_POSTER = 'reel-loop-poster.webp';
+// The intro film follows the page's language (film v3: English, Tajik); the silent loop on the monitor has no words.
+const FILMS = { en: ['reel-720.mp4', 'reel-poster.webp'], tg: ['reel-720-tg.mp4', 'reel-poster-tg.webp'] };
+const filmOf = () => FILMS[document.documentElement.lang] || FILMS.en;
+const GLASS = 'reel-loop.mp4', GLASS_POSTER = 'reel-loop-poster.webp';
 const P_GO = 0.13, P_BACK = 0.06;            // see the header (shares of the pinned scroll)
 const FLY = 1000;                            // ms, the whole flight (a reversed flight takes its share of it)
 const HOLD = 0.5;                            // while flying in, the page is held at this share of the pin at most
@@ -147,8 +150,9 @@ export function createRoom({ reduced, media, onState }) {
       film.className = 'hero__video';
       film.controls = true; film.playsInline = true; film.preload = 'metadata';
       film.setAttribute('playsinline', '');
-      film.poster = media(FILM_POSTER);
-      film.src = media(FILM);
+      const [src, poster] = filmOf();
+      film.poster = media(poster);
+      film.src = media(src);
       film.addEventListener('ended', stop);
     }
     if (film.parentNode !== filmEl) filmEl.prepend(film);

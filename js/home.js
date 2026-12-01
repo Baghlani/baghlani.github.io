@@ -428,10 +428,9 @@ export async function initHome(app) {
             <p class="hero__sub">${t('hero.sub')}</p>
           </div>
           <div class="hero__acts">
-            <a class="btn btn--solid hero__go" href="#worlds-index" data-go="index">${t('hero.cta')}${DOWN}</a>
+            <a class="btn btn--solid hero__go" href="#hero" data-go="dive">${t('hero.cta')}${DOWN}</a>
             <a class="hero__talk" href="#contact" data-go="contact">${t('hero.cta2')}</a>
           </div>
-          <p class="hero__cue" aria-hidden="true">${DOWN}<span>${t('hero.dive')}</span></p>
           <div class="hero__reel" role="group" aria-label="${t('reel.title')}">
             <div data-slot="screen"></div>
             <h2 class="hero__phrase">${t('reel.phrase')}</h2>
@@ -906,6 +905,14 @@ export async function initHome(app) {
     const g = e.target.closest('[data-go]');
     if (g) {
       e.preventDefault();
+      // "Start the journey": the same as scrolling on from the hero, i.e. the dive into the monitor, where the film
+      // waits with its play control (the room's flight takes over once the pin passes its threshold).
+      if (g.dataset.go === 'dive') {
+        const hero = home.querySelector('.hero');
+        const r = hero.getBoundingClientRect();
+        scrollTo({ top: Math.ceil(r.top + scrollY + (hero.offsetHeight - innerHeight) * 0.2), behavior: reduced ? 'auto' : 'smooth' });
+        return;
+      }
       const toContact = g.dataset.go === 'contact';
       // "See the work": to the first signboard, with the hero's sheet fully gone (the Frame stands under that sheet).
       const el = toContact ? home.querySelector('.contact') : stops.find((x) => x) || home.querySelector('.index');

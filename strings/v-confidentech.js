@@ -17,7 +17,7 @@ export default {
     'b3.t': 'On 1 November 2026, a running business moved its customers to it.',
     'b3.b': 'I built the whole app alone, for Android, iPhone and the web, and a share of the backend.',
     'n1': 'rating on Cafe Bazaar', 'n2': 'customer accounts moved', 'n3': 'platforms: Android, iPhone and the web',
-    'fork': 'Inside: the app itself, from the live map to cutting the engine with four digits.',
+    'fork': 'The app itself, from the live map to cutting the engine with four digits.',
   },
   ru: {
     'b1.t': 'Знайте, где ваш автомобиль, в реальном времени.',
@@ -71,6 +71,6 @@ export default {
     'n1': 'баҳо дар Cafe Bazaar',
     'n2': 'ҳисоби мизоҷ гузаронида шуд',
     'n3': 'платформа: Android, iPhone ва веб',
-    'fork': 'Дарун: худи барнома, аз харитаи зинда то хомӯш кардани муҳаррик бо чор рақам.',
+    'fork': 'Худи барнома, аз харитаи зинда то хомӯш кардани муҳаррик бо чор рақам.',
   },
 };
