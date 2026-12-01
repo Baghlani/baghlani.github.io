@@ -4,7 +4,7 @@
 
 export default {
   en: {
-    'meta.title': 'Abolfazl Baghlani — products built end to end',
+    'meta.title': 'Abolfazl Baghlani — I build the whole product, and take it live',
     'meta.description': 'Websites, mobile apps and the systems behind them, taken from idea to live. Step into ten of them.',
     'skip': 'Skip to the worlds',
     'lang.label': 'Language',
@@ -335,7 +335,7 @@ export default {
     'w.loading': 'داره باز می‌شه…',
   },
   tg: {
-    'meta.title': 'Абулфазл Бағлонӣ — маҳсулот аз аввал то охир сохта шудааст',
+    'meta.title': 'Абулфазл Бағлонӣ — маҳсулотро аз аввал то охир месозам ва ба кор меандозам',
     'meta.description': 'Сайтҳо, барномаҳои мобилӣ ва системаҳои паси онҳо, аз ғоя то ба кор даромадан. Ба даҳтои онҳо қадам гузоред.',
     'skip': 'Гузаштан ба ҷаҳонҳо',
     'lang.label': 'Забон',
