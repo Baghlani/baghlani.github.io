@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030304">
+<title>Abolfazl Baghlani — I build the whole product, and take it live</title>
+<meta name="description" content="Product engineer and technical lead. Ten collaborations, from Tehran to Europe.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://baghlani.github.io/">
+<meta property="og:title" content="Abolfazl Baghlani — I build the whole product, and take it live">
+<meta property="og:description" content="Product engineer and technical lead. Ten collaborations, from Tehran to Europe.">
+<meta property="og:image" content="https://baghlani.github.io/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<script>
+  // Language and direction before first paint (so Persian never flashes left-to-right), then preload
+  // only the two faces that language needs. Everything is served from this folder (vendor/, fonts/).
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang'), s = null, d = document, h = d.documentElement;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase().slice(0, 2);
+    // The live languages: keep in step with LIVE_LANGS in js/i18n.js.
+    var live = /^(en|tg)$/;
+    var l = live.test(q) ? q : live.test(s) ? s : live.test(n) ? n : 'en';
+    h.lang = l; h.dir = l === 'fa' ? 'rtl' : 'ltr';
+    var files = l === 'fa' ? ['fonts/PeydaWebFaNum-Black.woff2', 'fonts/PeydaWebFaNum-Regular.woff2']
+      : l === 'ru' || l === 'tg' ? ['vendor/fonts/unbounded-cyrillic-wght-normal.woff2', 'vendor/fonts/golos-text-cyrillic-wght-normal.woff2']
+      : ['vendor/fonts/unbounded-latin-wght-normal.woff2', 'vendor/fonts/golos-text-latin-wght-normal.woff2'];
+    files.forEach(function (f) { var k = d.createElement('link'); k.rel = 'preload'; k.as = 'font'; k.type = 'font/woff2'; k.crossOrigin = 'anonymous'; k.href = f; d.head.appendChild(k); });
+    // The hero's first picture: the room loop's first frame (js/fx/room.js shows the lighter still instead when
+    // motion or data is to be saved).
+    var c = navigator.connection;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(c && c.saveData)) { var r = d.createElement('link'); r.rel = 'preload'; r.as = 'image'; r.href = 'media/room-poster.webp'; r.fetchPriority = 'high'; d.head.appendChild(r); }
+  })();
+</script>
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/dive.css">
+<link rel="stylesheet" href="css/showcase.css">
+<link rel="stylesheet" href="css/villages/pfandbox.css">
+<link rel="stylesheet" href="css/villages/bazdidban.css">
+<link rel="stylesheet" href="css/villages/phonax.css">
+<link rel="stylesheet" href="css/villages/irangate.css">
+<link rel="stylesheet" href="css/villages/confidentech.css">
+<link rel="stylesheet" href="css/villages/cgnation.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/registry.js">
+<link rel="modulepreload" href="strings/core.js">
+<link rel="modulepreload" href="js/home.js">
+<link rel="modulepreload" href="js/villages/index.js">
+<link rel="modulepreload" href="js/fx/room.js">
+<link rel="modulepreload" href="js/fx/cards.js">
+<link rel="modulepreload" href="js/fx/reveal.js">
+<link rel="modulepreload" href="js/fx/showcase.js">
+<link rel="modulepreload" href="js/fx/snap.js">
+<link rel="modulepreload" href="js/slab.js">
+<link rel="modulepreload" href="js/kit.js">
+<link rel="modulepreload" href="js/scroll.js">
+<link rel="modulepreload" href="js/ticker.js">
+</head>
+<body>
+<a class="skip" href="#worlds-index" data-i18n="skip">Skip to the worlds</a>
+
+<div id="shell">
+  <header class="top" id="top">
+    <a class="top__name" href="#top" data-i18n="hero.name">Abolfazl Baghlani</a>
+    <div data-lang-switch></div>
+  </header>
+  <main id="home">
+    <section class="hero"><h1 class="hero__title" data-i18n="hero.title">I build the whole product, and take it live.</h1></section>
+  </main>
+</div>
+
+<!-- Worlds are fixed, scrollable layers revealed by a clip-path portal that grows out of the Frame. -->
+<div id="worlds"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

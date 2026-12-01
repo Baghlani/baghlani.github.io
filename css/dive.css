@@ -1,0 +1,9 @@
+/* The dive tier: what is shared by every dive (js/home.js village); each dive's own pieces are in css/villages/<id>.css. */
+/* A dive starts far outside its scene, so its still (the scene's settled framing) is only shown on the veil once
+   the flight has landed and no scene is there yet (js/home.js syncVeil); during the flight the veil is the world's
+   ground colour alone. */
+/* The scrim behind the captions: away while only the flight is on screen (.is-clear, a timed fade at the threshold
+   where the first caption appears). It never moves inside the sheet; at the end it leaves with the sheet. */
+.vil--dive .vil__shade { transition: opacity 0.4s linear; }
+.vil--dive.is-clear .vil__shade { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .vil--dive .vil__shade { transition: none; } }
