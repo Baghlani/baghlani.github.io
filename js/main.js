@@ -38,7 +38,7 @@ export function langSwitch() {
   el.className = 'lang';
   el.setAttribute('role', 'group');
   el.setAttribute('aria-label', t('lang.label'));
-  el.innerHTML = LIVE_LANGS.map((l) => `<button type="button" class="lang__btn" data-lang="${l}" lang="${l}" aria-pressed="${l === getLang()}">${l === 'fa' ? 'فا' : l.toUpperCase()}</button>`).join('');
+  el.innerHTML = LIVE_LANGS.map((l) => `<button type="button" class="lang__btn" data-lang="${l}" lang="${l}" aria-pressed="${l === getLang()}">${l === 'fa' ? 'فا' : l === 'tg' ? 'Тоҷикӣ' : l.toUpperCase()}</button>`).join('');
   el.addEventListener('click', (e) => { const b = e.target.closest('.lang__btn'); if (b) changeLang(b.dataset.lang); });
   return el;
 }

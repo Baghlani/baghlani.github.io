@@ -292,6 +292,9 @@ html[lang='fa'] .vil__body { line-height: 1.8; }
 html[lang='fa'] .contact__title { letter-spacing: 0; line-height: 1.3; font-weight: 900; }
 .contact__lede { margin: 20px 0 0; font-size: clamp(1.0625rem, 0.5vw + 1rem, 1.3rem); line-height: 1.5; max-width: 38em; color: var(--mute); text-wrap: pretty; }
 html[lang='fa'] .contact__lede { line-height: 1.85; }
+.contact__quick { margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.contact__quick .btn { min-height: 52px; gap: 10px; }
+@media (max-width: 599px) { .contact__quick .btn { flex: 1 1 100%; justify-content: space-between; } }
 /* The owner's portrait. The panel carries his initials as a mark only when no photograph is set. */
 .me { margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: end; gap: 16px; }
 .me__pic { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; background: var(--fg); color: var(--bg); }

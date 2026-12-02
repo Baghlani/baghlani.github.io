@@ -451,6 +451,10 @@ export async function initHome(app) {
           <div>
             <h2 class="contact__title rv" id="contact-title">${t('contact.title')}</h2>
             <p class="contact__lede">${t('contact.lede')}</p>
+            <p class="contact__quick">
+              <a class="btn btn--solid" href="${CONTACTS[0].href}" target="_blank" rel="noopener">${t('contact.qTelegram')}${ARROW}</a>
+              <a class="btn btn--line" href="${CONTACTS[1].href}" target="_blank" rel="noopener">${t('contact.qWhatsapp')}${ARROW}</a>
+            </p>
           </div>
           <figure class="me">
             <div class="me__pic">${PORTRAIT ? portraitImg(t('me.alt')) : `<span class="me__mono" aria-hidden="true">${t('me.mono')}</span>`}</div>
