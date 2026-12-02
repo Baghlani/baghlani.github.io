@@ -31,7 +31,9 @@ export default {
   // the colour sweeping back) get far more scroll than the others: the sculpture is finished by about 70 % of
   // its beat (about 1.3 screens of scroll) and then turns, whole, for the rest of it; the sketch holds for a
   // while, then the colour comes in slowly (both timed in cgnation-stage.js pose()).
-  pace: [1.9, 0.7, 1.6, 0.58],
+  pace: [1.6, 0.7, 1.5, 0.5],
+  // Beat 1: a point where the sculpture is finished (BUST_DONE). Beat 3: the sketch, then the colour restored.
+  snap: [[0.74], [0.25], [0.2, 0.97], [0.25]],
   scene: [0, 1],
   async stage(c) {
     const { cgStage } = await import('./cgnation-stage.js');

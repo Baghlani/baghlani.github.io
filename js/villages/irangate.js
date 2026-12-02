@@ -17,6 +17,9 @@ export default {
   id: 'irangate',
   strings,
   beats: 3,
+  // Beat 2: four prices land one after another (local 0.185 apart, see progress()): a point after each.
+  pace: [0.6, 1.9, 0.9, 0.5],
+  snap: [[], [0.28, 0.46, 0.65, 0.87], [0.2], [0.25]],
   scene: [0, 0.82],
   // The dive: the wheel is a flat dial drawn in screen space (no 3D camera), so it flies itself: it starts as a
   // small coin far off, grows and turns while the page scrolls until it is larger than the screen around the hub

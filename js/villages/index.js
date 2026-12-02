@@ -13,6 +13,10 @@
 //             (The sheet's still is captured from the scene's first frame: tools/village-poster.mjs.)
 //   pace      optional: viewports of scroll per beat (default 0.58) when the beats need more room; or a list,
 //             one entry per beat plus one for the fork, when one beat needs more than the others
+//   snap      optional: soft snap points (js/fx/snap.js 'step'), one list of 0..1 positions per beat plus the fork. Put a
+//             point where a sub-step is fully shown (each role, each price state, the end of a ticking chain) and give
+//             that beat enough `pace` (about 0.3 viewport per step) so a flick lands on the next step, never past it.
+//             A beat without a list gets one point at 0.2 (the first beat's is the shell's own).
 //   scene     [from, to]: progress of the 3D scene at the start / end of the visit (default [0, 0.9])
 //   shade     false when the scene already dims itself behind the captions
 //   dive      optional, only read for a dive (tier 'dive' in js/registry.js). The shell flies the camera: from far

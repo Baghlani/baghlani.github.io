@@ -23,7 +23,9 @@ export default {
   id: 'bazdidban',
   strings,
   beats: 3,
-  pace: 0.7,
+  // Beat 2: the count lands (to local 0.32), then five layers light from 0.44, 0.07 apart: three points.
+  pace: [0.7, 1.4, 0.6, 0.5],
+  snap: [[], [0.28, 0.56, 0.86], [0.2], [0.25]],
   scene: [0, 0.8],
   async stage() {
     const [tunnel, channels] = await Promise.all([import('../../worlds/bazdidban/tunnel.js'), import('../../worlds/bazdidban/channels.js')]);

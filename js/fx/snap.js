@@ -2,6 +2,9 @@
 // slides and then locks. Two kinds of points, given by the home page (js/home.js snapPoints):
 //   stop  the start of a signboard (the sheet before it has just gone, the signboard has the whole screen)
 //   beat  the start of a section's first beat (a dive has landed, the first caption is in)
+//   step  a village's later beats and the sub-steps inside them (js/villages/*.js `snap`): each Pfandbox role, each
+//         Phonax price state, the end of its discount ticking. A fast flick that reaches one is caught there (like a
+//         signboard), a slow scroll is only drawn in when it stops within R_STEP of one.
 // Nothing here is CSS scroll-snap; it only ever acts on a wheel / trackpad / touch gesture, in two ways:
 //
 // 1. The magnet, when a gesture has ENDED (no wheel event for GAP ms, no finger down, the page at rest): if the
@@ -19,9 +22,10 @@
 //    the page is brought to the point with one short move that starts at the speed the page had and slows into
 //    the point, and it is held there while the rest of that gesture is absorbed. Neither a wheel sequence that is
 //    under way nor touch momentum can be cancelled (browsers make every wheel event after the first of a sequence
-//    uncancellable), so for the hold the root simply does not scroll (overflow-y: hidden, with the scrollbar's gutter
-//    kept so nothing moves sideways; scripted scrolling still works), and as a backstop the page is put back every
-//    frame. The hold ends when the wheel stream has paused for GAP ms, when a new push is felt in it (a wheel delta
+//    uncancellable), so for the hold the root simply does not scroll (overflow-y: hidden; scripted scrolling still works)
+//    where that is invisible (phones, overlay scrollbars). With a classic scrollbar overflow is never touched (it would
+//    remove the scrollbar and resize every vw-based title): there the wheel absorber and the backstop, the page being
+//    put back every frame, do the holding. The hold ends when the wheel stream has paused for GAP ms, when a new push is felt in it (a wheel delta
 //    well above the decaying ones before it), on a touch, or after MAX_HOLD; what is then left of a long momentum
 //    scrolls on and the magnet brings the page back when it ends. The next gesture starts on the signboard and is free.
 //    The crossing is seen LOOK ms ahead (position + speed), so the page normally slows into the point from before
@@ -33,7 +37,7 @@
 // camera is flying). With reduced motion it is not created at all: the page scrolls natively.
 const GAP = 140;          // ms without a wheel event: that wheel gesture is over
 const REST = 100;         // ms without a scroll event: the page is at rest
-const R_STOP = 0.3, R_BEAT = 0.2;   // of the screen's height
+const R_STOP = 0.3, R_BEAT = 0.2, R_STEP = 0.14, R_BACK = 0.16;   // of the screen's height
 const NUDGE = 40, HOME = 48;        // px
 const V_CATCH = 0.5;      // px per ms
 const LOOK = 34;          // ms
@@ -106,16 +110,17 @@ export function createSnap({ busy, onMove }) {
     lastWheel = t;
     if (e.cancelable) e.preventDefault();   // only the first event of a wheel sequence can be (a mouse wheel's notches)
   };
-  // The root stops scrolling for the hold. Where a classic scrollbar takes room its gutter is kept; a browser that
-  // can do neither is left to the per-frame backstop.
+  // The root stops scrolling for the hold, but only where that changes nothing the visitor can see: phones and
+  // overlay scrollbars (no gutter). With a classic scrollbar overflow is NEVER toggled: that removed the scrollbar
+  // and, because vw/vh then no longer assume a scrollbar, resized every vw-based title (a visible layout shift).
+  // There the hold is the wheel absorber plus the per-frame backstop only.
   function lock() {
-    const root = document.documentElement, bar = innerWidth - root.clientWidth >= 1;
-    if (bar && !(window.CSS && CSS.supports('scrollbar-gutter', 'stable'))) return false;
-    if (bar) root.style.scrollbarGutter = 'stable';
+    const root = document.documentElement;
+    if (innerWidth - root.clientWidth >= 1) return false;
     root.style.overflowY = 'hidden';
     return true;
   }
-  function unlock() { const root = document.documentElement; root.style.overflowY = ''; root.style.scrollbarGutter = ''; }
+  function unlock() { document.documentElement.style.overflowY = ''; }
   function startHold(p, src, speed = 0) {
     const y = scrollY, dist = Math.abs(y - p);
     hold = { p, t0: now(), src, lastDelta: 1e9, quiet: 0, locked: lock() };
@@ -149,12 +154,25 @@ export function createSnap({ busy, onMove }) {
     }
     return best;
   }
-  function check(y) {
+  // A beat / step point reached by this scroll move (prev -> y, seen LOOK ahead like a signboard): the first one
+  // in the direction of travel, so a fast flick lands on the next step and never flies past it.
+  function reached(prev, y) {
+    if (!g || !g.dir) return null;
+    let best = null;
+    for (const P of points) {
+      if (P.kind === 'stop' || Math.abs(g.y0 - P.y) <= HOME) continue;
+      const hit = g.dir > 0 ? prev < P.y && y >= P.y && g.y0 < P.y : prev > P.y && y <= P.y && g.y0 > P.y;
+      if (hit && (!best || Math.abs(P.y - prev) < Math.abs(best.y - prev))) best = P;
+    }
+    return best;
+  }
+  function check(y, prev = y) {
     if (!g || hold || anim || busy()) return;
     if (g.src === 'touch' && touching) return;                       // a finger is never caught
     const sp = Math.abs(vel), quick = sp >= V_CATCH;
     // Seen a moment ahead when the page is moving fast, so it can slow into the point instead of running over it.
-    const P = crossed(quick ? y + vel * LOOK : y);
+    const ahead = quick ? y + vel * LOOK : y;
+    const P = crossed(ahead) || reached(prev, ahead);
     if (!P || g.crossed === P.y) return;                             // only at the moment it is crossed
     if (g.src === 'wheel' && !quick) { g.crossed = P.y; return; }    // a slow scroll: the magnet will do
     g.crossed = P.y;
@@ -168,7 +186,7 @@ export function createSnap({ busy, onMove }) {
     for (const P of points) {
       const d = y - P.y, a = Math.abs(d);                // d > 0: the page is past the point
       if (a < 1 || a > H * R_STOP) continue;
-      const R = H * (P.kind === 'stop' ? R_STOP : R_BEAT);
+      const R = H * (P.kind === 'stop' ? R_STOP : P.kind === 'step' ? R_STEP : R_BEAT);
       const toward = (g.dir > 0 && d < 0) || (g.dir < 0 && d > 0);
       let ok = a <= NUDGE;
       if (toward) ok = a <= R;
@@ -215,6 +233,18 @@ export function createSnap({ busy, onMove }) {
     // The finger itself carried the page over a signboard's start, a little: the momentum that follows is caught.
     const y = scrollY, P = g.moved && !busy() ? crossed(y) : null;
     if (P && g.crossed !== P.y) { g.crossed = P.y; if (Math.abs(y - P.y) <= vh() * R_STOP) { startHold(P.y, 'touch'); return; } }
+    // Likewise a step the finger carried the page just over: the momentum is caught on it (a short pull back, at
+    // most R_BACK of the screen), so a quick flick of a phone's thumb does not skip it.
+    const dir = Math.sign(y - g.y0);
+    if (!P && g.moved && !busy() && dir) {
+      let Q = null;
+      for (const S of points) {
+        if (S.kind === 'stop' || Math.abs(g.y0 - S.y) <= HOME || g.crossed === S.y) continue;
+        const behind = dir > 0 ? g.y0 < S.y && S.y <= y : g.y0 > S.y && S.y >= y;
+        if (behind && Math.abs(y - S.y) <= vh() * R_BACK && (!Q || Math.abs(y - S.y) < Math.abs(y - Q.y))) Q = S;
+      }
+      if (Q) { g.crossed = Q.y; startHold(Q.y, 'touch'); return; }
+    }
     scheduleIdle();
   };
   addEventListener('touchend', touchEnd, { passive: true });
@@ -225,12 +255,12 @@ export function createSnap({ busy, onMove }) {
   addEventListener('scroll', () => {
     const y = scrollY, t = now();
     if (Math.abs(y - mine) < 1.5 && (anim || hold)) return;          // this module's own move
-    const dt = Math.max(1, t - lastT), v = (y - lastY) / dt;
+    const prevY = lastY, dt = Math.max(1, t - lastT), v = (y - lastY) / dt;
     vel = t - lastScroll > 120 ? v : vel * 0.4 + v * 0.6;
     if (g && y !== lastY) g.dir = y > lastY ? 1 : -1;
     lastY = y; lastT = t; lastScroll = t; ended = false;
     if (hold) { loop(); return; }
-    check(y);
+    check(y, prevY);
     if (g) scheduleIdle();
   }, { passive: true });
 

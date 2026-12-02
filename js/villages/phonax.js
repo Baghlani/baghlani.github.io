@@ -33,6 +33,10 @@ export default {
   id: 'phonax',
   strings,
   beats: 3,
+  // Beat 2: the shopper's price (local 0..0.5), then the shop owner's. Beat 3: the nine checks tick from 0.14 to
+  // 0.62, the verdict lands at 0.66, the total has rolled by 0.76. A snap point on each state, three on the chain.
+  pace: [0.6, 1.0, 1.8, 0.5],
+  snap: [[], [0.22, 0.78], [0.08, 0.38, 0.64, 0.88], [0.25]],
   scene: [0, 0.5],
   // The dive (js/home.js DIVE_RIG): the phone and its accessories start small and centred in the lavender air; the
   // camera flies in and round them (the accessories in front pass at their own depth) to the scene's own framing,

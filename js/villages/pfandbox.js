@@ -13,6 +13,9 @@ export default {
   id: 'pfandbox',
   strings,
   beats: 3,
+  // Beat 2 lights five roles one after another: 0.38 viewport of scroll each, a snap point on every one.
+  pace: [0.6, 1.9, 0.7, 0.5],
+  snap: [[], [0.1, 0.3, 0.5, 0.7, 0.9], [0.2], [0.25]],
   scene: [0, 0.94],
   // The dive (js/home.js DIVE_RIG): the camera comes down from high above the whole country (centred, small) to
   // the scene's own overview; the beats then dive from the country to one door in Vienna (the scene's progress);
@@ -61,7 +64,7 @@ export default {
 
     return {
       progress(visit, beat, local) {
-        const k = beat === 1 ? Math.min(4, Math.floor(local * 5.6)) : beat > 1 ? 4 : 0;
+        const k = beat === 1 ? Math.min(4, Math.floor(local * 5)) : beat > 1 ? 4 : 0;
         if (k !== lit) { lit = k; rows.forEach((r, i) => r.classList.toggle('is-on', i === k)); }
       },
       destroy() {

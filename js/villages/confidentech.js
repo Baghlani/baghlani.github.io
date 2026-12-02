@@ -23,7 +23,9 @@ const SPEED = 42;          // km/h, the world's own "Moving" alert
 const PATH_BOX = 5.2;      // size of the quads that carry the 48 path frames (worlds/confidentech/world.js)
 // Viewports of scroll per beat and for the fork (js/home.js pacesOf): beat 2 is the trip and gets room for its
 // four moments, about half a screen of scroll each.
-const PACE = [0.58, 2.4, 0.58, 0.58];
+const PACE = [0.6, 2.4, 0.6, 0.5];
+// A snap point just after each alert arrives (AT) and one for the fork.
+const SNAP = [[], [0.12, 0.32, 0.67, 0.89], [0.2], [0.25]];
 // Scene progress along the visit (4 equal parts of `visit`: beats 1-3 and the fork). The hero rests for the first
 // half of beat 1, so the car can be turned; then the camera lifts into the tracking view by the start of beat 2.
 const lift = (visit) => smooth(0.11, 0.255, visit);
@@ -43,6 +45,7 @@ export default {
   strings,
   beats: 3,
   pace: PACE,
+  snap: SNAP,
   scene: [0, 1],
   async stage(c) {
     const m = await import('../../worlds/confidentech/world.js');

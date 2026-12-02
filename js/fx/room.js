@@ -55,8 +55,13 @@ const pictureFor = (rtl) => { const flip = FLIP_RTL && rtl; return { flip, ...(M
 
 const FILES = { loop: ['room-loop.webm', 'room-loop.mp4'], poster: 'room-poster.webp', still: ['room-still-1000.webp', 'room-still-1920.webp'] };
 // The intro film follows the page's language (film v3: English, Tajik); the silent loop on the monitor has no words.
-const FILMS = { en: ['reel-720.mp4', 'reel-poster.webp'], tg: ['reel-720-tg.mp4', 'reel-poster-tg.webp'] };
-const filmOf = () => FILMS[document.documentElement.lang] || FILMS.en;
+// Two sizes: 1080p for wide screens (the film can go full screen there), 720p for phones (lighter on mobile data).
+const FILMS = { en: ['reel-{q}.mp4', 'reel-poster.webp'], tg: ['reel-{q}-tg.mp4', 'reel-poster-tg.webp'] };
+const filmOf = () => {
+  const [src, poster] = FILMS[document.documentElement.lang] || FILMS.en;
+  const big = matchMedia('(min-width: 900px)').matches && !(navigator.connection && navigator.connection.saveData);
+  return [src.replace('{q}', big ? '1080' : '720'), poster];
+};
 const GLASS = 'reel-loop.mp4', GLASS_POSTER = 'reel-loop-poster.webp';
 const P_GO = 0.13, P_BACK = 0.06;            // see the header (shares of the pinned scroll)
 const FLY = 1000;                            // ms, the whole flight (a reversed flight takes its share of it)
@@ -260,7 +265,9 @@ export function createRoom({ reduced, media, onState }) {
   // The loops arrive once the page has painted and gone quiet.
   const later = (fn, ms) => { const go = () => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: ms }) : setTimeout(fn, 200)); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); };
   later(loadLoop, 1500);
-  later(() => setTimeout(loadGlass, 2500), 4000);
+  // The monitor's loop (1.7 MB) is prefetched on wide screens only; on a phone it starts when the flight begins (its
+  // poster is on the monitor until then), so the first load carries the room loop and the villages alone.
+  if (matchMedia('(min-width: 900px)').matches) later(() => setTimeout(loadGlass, 2500), 4000);
 
   return {
     lean,

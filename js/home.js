@@ -71,7 +71,7 @@ const POSTER_AT = 0.03;
 // A dive is a village with more room: APPROACH viewports of flying in before the first caption, a slower pace
 // while inside (DIVE_BEAT per beat unless the village sets `pace`), and EXIT viewports after the fork in which the
 // camera flies back out (the fork stays on screen) before the sheet leaves.
-const DIVE = { approach: 0.9, beat: 0.8, exit: 0.4 };
+const DIVE = { approach: 0.6, beat: 0.8, exit: 0.4 };
 // A village's pace is one number for every beat and the fork, or a list with one entry per beat plus the fork
 // (a beat that needs more scroll, like CG Nation's sketch-to-colour wall). Each segment still takes an equal share
 // of `visit` (0..1), so a scene's own timeline is unchanged; only the scroll it takes is.
@@ -95,7 +95,7 @@ function visitOf(paces, du) {
 // The scene follows through ctl.setDive(far, out, drift) when it has one (a scene that is not a 3D camera, like
 // Iran Gate's wheel); otherwise diveRig() carries its perspective camera around its own render. DIVE_RIG is the
 // default pose at far = 1 / out = 1; a village tunes it with `dive` (js/villages/index.js).
-const RIDE_IN = 0.6;
+const RIDE_IN = 0.42;
 //   back  distance multiplier   lift  extra elevation (rad)   spin  orbit about the vertical (rad)   fov  fov multiplier
 //   drop  moves the picture down by this share of the screen (scenes that lift theirs with a view offset for the
 //         captions: far away the world is centred)   drift / driftSpin  dolly-in share / orbit across the beats
@@ -538,15 +538,23 @@ export async function initHome(app) {
   }
   // Where the page clicks into place (js/fx/snap.js): the start of every signboard (its stop's top edge at the top
   // of the screen: the sheet before it has just gone; `lim` is how far past it the next sheet comes on), and the
-  // start of every section's first beat (a dive has landed, the first caption is in). No point lies inside the
-  // hero's pin (its flight holds the page itself), nor inside a beat that paces its own content (Confidentech's
-  // trip, CG Nation's sculpture): those are only ever entered at their start.
+  // start of every section's first beat (a dive has landed, the first caption is in), and every village's own steps
+  // (later beats and the sub-steps a beat plays through: pace gives each its room). No point lies inside the hero's
+  // pin (its flight holds the page itself).
   function snapPoints() {
     const k = wide.matches ? 'd' : 'm', out = [];
     for (const v of villages) {
       const p = Math.ceil(stopTops[v.i]);
       out.push({ y: p, kind: 'stop', id: v.id, lim: Math.max(0, v.top - vh * VIL_IN[k] - p - 6) });
       out.push({ y: Math.ceil(v.top + (leadOf(v.tier) + 0.02) * vh), kind: 'beat', id: v.id });
+      // The village's own steps (`snap`: one list of 0..1 positions per beat and the fork, js/villages/index.js).
+      // A segment without a list gets one point just inside it (not the first beat: it has the point above).
+      const sn = v.def.snap || [];
+      let u = 1 + leadOf(v.tier);
+      v.paces.forEach((pc, k) => {
+        for (const l of sn[k] || (k ? [0.2] : [])) out.push({ y: Math.ceil(v.top + (u - 1 + l * pc) * vh), kind: 'step', id: v.id });
+        u += pc;
+      });
     }
     return out;
   }
@@ -844,7 +852,9 @@ export async function initHome(app) {
     if (active < 0 || active >= N) return;
     const i = active, w = WORLDS[i];
     app.prefetchWorld(w.id);
-    dwellTimer = setTimeout(() => { if (active === i && !hidden && !app.current && !app.busy) app.ensureWorld(w.id).catch(() => {}); }, openVillage ? 1600 : 650);
+    // Building a hidden world (its stylesheets, its whole DOM) is one long task (about 240 ms on a phone profile): it runs
+    // in an idle slot and only while the page is at rest, so it never lands in the middle of a scroll.
+    dwellTimer = setTimeout(() => idle(() => { if (active === i && !hidden && !app.current && !app.busy && resting()) app.ensureWorld(w.id).catch(() => {}); }), openVillage ? 1600 : 650);
   }
   // Everything that depends on the page's scroll position: the active stop, each stop's copy, every sheet, the
   // Frame leaving for the contact section. Also called directly when the index is shown again after a world.
